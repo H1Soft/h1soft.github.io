@@ -114,7 +114,7 @@ def build(page,lang,copy):
   for attr in ['href','src','poster']:
    value=node.get(attr)
    if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):continue
-   if attr=='href' and node.get('data-cta')=='google-play':
+   if attr=='href' and node.has_attr('data-play-download'):
     u=urlsplit(value)
     query=dict(parse_qsl(u.query))
     query['hl']='pt-BR' if lang=='pt' else lang
