@@ -94,6 +94,7 @@ def build(page,lang,copy):
  if not native:
   for node in list(s.find_all(string=True)):
    if isinstance(node,(Comment,Doctype)) or node.parent.name in ['script','style','svg'] or node.find_parent('svg') or node.find_parent(id='nav-dropdown'):continue
+   if node.find_parent(attrs={'translate':'no'}):continue
    if normalized(str(node)):
     old=str(node);new=tr(old)
     node.replace_with((' ' if old[:1].isspace() else '')+new+(' ' if old[-1:].isspace() else ''))
@@ -113,6 +114,12 @@ def build(page,lang,copy):
   for attr in ['href','src','poster']:
    value=node.get(attr)
    if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):continue
+   if attr=='href' and node.get('data-cta')=='google-play':
+    u=urlsplit(value)
+    query=dict(parse_qsl(u.query))
+    query['hl']='pt-BR' if lang=='pt' else lang
+    node[attr]=urlunsplit((u.scheme,u.netloc,u.path,urlencode(query),u.fragment))
+    continue
    dest=urljoin(source,value)
    if dest.startswith(BASE):
     path=dest[len(BASE):]
