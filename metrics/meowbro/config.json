@@ -6,5 +6,10 @@
   "max_day": 12,
   "ttl": 259200,
   "endpoint": null,
-  "exp": []
+  "exp": [],
+  "update": {
+    "ios": {"min": "4.0.0", "force": false},
+    "macos": {"min": "4.0.0", "force": false},
+    "play": {"min": "4.0.0", "force": false}
+  }
 }
