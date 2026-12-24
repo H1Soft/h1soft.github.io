@@ -20,7 +20,7 @@ const CONFIG = {
 
   // 스도쿠 보야지 (data-store-app="sudoku")
   SUDOKU_APP_STORE_URL: "https://apps.apple.com/app/id6809524435",
-  SUDOKU_PLAY_STORE_URL: "",
+  SUDOKU_PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.h1soft.sudoku",
 
   // 사각사각 (data-store-app="sagak")
   SAGAK_APP_STORE_URL: "https://apps.apple.com/app/id6809531957",
