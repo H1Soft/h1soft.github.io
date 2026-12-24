@@ -8,8 +8,8 @@
   "endpoint": null,
   "exp": [],
   "update": {
-    "ios": {"min": "4.0.0", "force": false},
+    "ios": {"min": "5.0.0", "force": false},
     "macos": {"min": "4.0.0", "force": false},
-    "play": {"min": "4.0.0", "force": false}
+    "play": {"min": "5.0.0", "force": false}
   }
 }
